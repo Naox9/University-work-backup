@@ -1,0 +1,38 @@
+// --- PASO 1: COMO ABRIR EL CHIRINGUITO ---
+// Esta funcion conecta nuestro programa con el archivo real
+void FileASF::abrir(string nombre, string modo) {
+    diskFilename = nombre;
+
+    // Abrimos el archivo en modo binario para que no se corrompan los datos
+    // ios::in es para leer, ios::out es para escribir
+    diskFile.open(diskFilename, ios::in | ios::out | ios::binary);
+
+    if (diskFile.is_open()) {
+        cout << "El archivo de datos se ha abierto correctamente." << endl;
+        
+        // La regla de oro: lo primero que hacemos al abrir es leer la cabecera
+        leerCabecera();
+    } else {
+        cout << "Error: No se pudo abrir la despensa de datos." << endl;
+    }
+}
+
+
+// --- PASO 2: EL TRUCO MAESTRO DEL CHEF (EL OFFSET) ---
+// Esta funcion demuestra que sabes como saltar al sitio exacto del disco
+void FileASF::escribirBloque(int numBloque) {
+    
+    // LA FORMULA MAGICA DEL DESPLAZAMIENTO:
+    // Saltamos la cabecera general del archivo + los bloques que van antes
+    int desplazamiento = fileHeader.sizeFileHeader + (numBloque * fileHeader.sizeBlock);
+
+    // Movemos el "cursor" de escritura del disco a esa posicion exacta
+    diskFile.seekp(desplazamiento, ios::beg);
+
+    // ... (Aqui iria el codigo complejo para volcar los bytes del currentBlock) ...
+    cout << "Escribiendo los ingredientes del bloque " << numBloque 
+         << " en la posicion " << desplazamiento << " bytes." << endl;
+
+    // Como ya hemos guardado los cambios en el disco, bajamos la bandera (centinela)
+    sentinelBlockChanged = false;
+}

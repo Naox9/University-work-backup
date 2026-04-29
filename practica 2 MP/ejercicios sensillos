@@ -1,0 +1,23 @@
+#include <iostream>
+using namespace std;
+//Ejercicio 1:
+int main () {
+long var1 = 200000;
+long var2 = 0;
+//A. Declare the pointer
+long* longPtr;
+//B.
+longPtr = &var2;
+//C.show what value does the object points to
+cout << "Valor en longPtr : " << *longPtr << endl;
+//D.
+var1 = *longPtr ;
+//E.
+cout << "Valor de var2 : " << var2 <<endl;
+//F.
+cout << "Direccion de var2 :" << &var2 <<endl;
+//G.
+cout << "Direccion de longPtr : " << *longPtr << endl;
+return 0;
+}
+//Ejercecio 2:

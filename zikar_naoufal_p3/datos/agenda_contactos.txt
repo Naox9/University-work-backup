@@ -1,0 +1,18 @@
+Naoufal Zikar
+612345678
+naoufal.zikar@correo.com
+Amigos
+Futbol
+end
+Mohamed Damoun
+698765432
+mohamed.damoun@trabajo.com
+Trabajo
+Jefe
+end
+Naila El Bakkouri
+655112233
+naila.bakkouri@university.edu
+Amigos
+Universidad
+end
